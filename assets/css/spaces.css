@@ -1,0 +1,335 @@
+/* Dhatri Play — Vibrant, Playful & Premium 2026 Motion & Effects System */
+
+/* =========================================================
+   1. Keyframe Choreography
+   ========================================================= */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(9px) rotate(-2deg); }
+}
+
+@keyframes bobGentle {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-5px) scale(1.03); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 209, 102, 0); }
+}
+
+@keyframes rainbowFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes meshDrift {
+  0%, 100% {
+    background-position: 0% 0%, 100% 0%, 80% 100%, 15% 90%;
+  }
+  50% {
+    background-position: 10% 8%, 90% 12%, 72% 85%, 22% 78%;
+  }
+}
+
+@keyframes heroRise {
+  0% {
+    opacity: 1;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   2. Utility Animation Classes
+   ========================================================= */
+.animate-float-slow {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.2s ease-in-out infinite;
+}
+
+.animate-bob {
+  animation: bobGentle 3.6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+
+.animate-card-pop {
+  animation: cardPopIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-enter {
+  animation: heroRise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-enter-delay-1 { animation-delay: 80ms; }
+.hero-enter-delay-2 { animation-delay: 160ms; }
+.hero-enter-delay-3 { animation-delay: 240ms; }
+.hero-enter-delay-4 { animation-delay: 320ms; }
+
+/* =========================================================
+   3. Top Scroll Progress Indicator
+   ========================================================= */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #38BDF8 0%, #22C55E 25%, #FFD166 50%, #FF6B4A 75%, #7C3AED 100%);
+  pointer-events: none;
+  transition: transform 60ms linear;
+}
+
+/* =========================================================
+   4. Subtle Playground Background Patterns
+   ========================================================= */
+.pattern-play-dots {
+  background-image: radial-gradient(rgba(2, 132, 199, 0.13) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.pattern-play-dots-warm {
+  background-image: radial-gradient(rgba(242, 140, 40, 0.15) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.pattern-play-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* =========================================================
+   5. Elevated 3D Interactive Cards & Spotlight Sheen
+   ========================================================= */
+.play-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+  transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 220ms ease-out;
+  box-shadow: 0 8px 24px -8px rgba(20, 45, 76, 0.09);
+}
+
+.play-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.32),
+    transparent 60%
+  );
+  transition: opacity 280ms ease;
+}
+
+.play-card:hover {
+  transform: translateY(-8px) scale(1.012);
+  box-shadow: 0 24px 44px -14px rgba(20, 45, 76, 0.18),
+              0 8px 18px -8px rgba(2, 132, 199, 0.14);
+}
+
+.play-card:hover::after {
+  opacity: 1;
+}
+
+.play-card-img {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 360ms ease;
+}
+
+.play-card:hover .play-card-img {
+  transform: scale(1.08) rotate(0.6deg);
+}
+
+/* Playful icon pop inside hovered cards */
+.play-card .material-symbols-outlined {
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.play-card:hover .w-10 .material-symbols-outlined,
+.play-card:hover .w-11 .material-symbols-outlined,
+.play-card:hover .w-12 .material-symbols-outlined,
+.play-card:hover .w-14 .material-symbols-outlined {
+  transform: scale(1.16) rotate(-8deg);
+}
+
+/* =========================================================
+   6. Tactile Buttons with Specular Shine Sweep & Ripple
+   ========================================================= */
+.play-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 220ms ease-out,
+              background-color 180ms ease-out,
+              opacity 180ms ease-out;
+}
+
+.play-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.play-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 28px -8px rgba(20, 45, 76, 0.26);
+}
+
+.play-btn:hover::after {
+  left: 140%;
+}
+
+.play-btn:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.play-ripple {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  animation: rippleExpand 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =========================================================
+   7. Scroll-Triggered Staggered Reveal (Canvas-Safe)
+   ========================================================= */
+@keyframes scrollSpringIn {
+  0% {
+    opacity: 0.25;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-scroll-spring {
+  animation: scrollSpringIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================
+   8. Living Gradients & Animated Rainbow Accent Bar
+   ========================================================= */
+.hero-mesh-bg {
+  background-color: #F0F9FF;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(56, 189, 248, 0.28) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(255, 209, 102, 0.36) 0px, transparent 46%),
+    radial-gradient(at 82% 88%, rgba(167, 139, 250, 0.24) 0px, transparent 48%),
+    radial-gradient(at 15% 88%, rgba(34, 197, 94, 0.20) 0px, transparent 44%);
+  background-size: 130% 130%;
+  animation: meshDrift 14s ease-in-out infinite;
+}
+
+.cta-gradient-band {
+  background: linear-gradient(125deg, #142D4C 0%, #0F4C81 52%, #0F766E 100%);
+}
+
+.header-rainbow-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #38BDF8 0%, #22C55E 20%, #FFD166 40%, #FF6B4A 60%, #7C3AED 80%, #38BDF8 100%);
+  background-size: 200% 100%;
+  animation: rainbowFlow 8s linear infinite;
+}
+
+/* =========================================================
+   9. Accessibility: Reduced Motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-bob,
+  .animate-spin-slow,
+  .animate-pulse-glow,
+  .animate-card-pop,
+  .hero-enter,
+  .hero-mesh-bg,
+  .header-rainbow-bar {
+    animation: none !important;
+  }
+  .play-card,
+  .play-card::after,
+  .play-card-img,
+  .play-card .material-symbols-outlined,
+  .play-btn,
+  .play-btn::after,
+  .scroll-reveal,
+  .reveal-item,
+  .scroll-progress-bar {
+    transition: none !important;
+  }
+}

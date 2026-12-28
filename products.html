@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Catalogue — Dhatri Play</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<script src="assets/js/site-chrome.js"></script>
+<link rel="stylesheet" href="assets/css/theme-catalogue.css">
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+<dp-header></dp-header>
+
+  <div class="min-h-screen flex flex-col">
+
+    <main class="flex-1"><div id="dpp"></div><script src="assets/js/space-products.js"></script><script src="assets/js/products-page.js"></script></main>
+
+    <dp-footer></dp-footer>
+</div>
+
+<script>document.addEventListener('DOMContentLoaded',function(){var c=new URLSearchParams(location.search).get('category');if(c){var chip=document.querySelector('.filter-chip[data-filter="'+c+'"]');if(chip)chip.click()}})</script>
+</body></html>
